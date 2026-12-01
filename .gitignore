@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -9,7 +10,7 @@ venv/
 .venv/
 
 # Jupyter
-.ipynb_checkpoints
+.ipynb_checkpoints/
 
 # Data
 data/raw/
@@ -18,8 +19,35 @@ data/processed/
 *.csv
 *.zip
 *.tar.gz
+*.7z
 !data/README.md
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary Files
+*.log
+*.tmp
+*.temp
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
