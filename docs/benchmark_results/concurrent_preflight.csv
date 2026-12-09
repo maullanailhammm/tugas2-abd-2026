@@ -1,0 +1,4 @@
+Workers,Available RAM (GiB),Estimated Engine Memory (GiB),Estimated Project Memory (GiB),Required Available RAM (GiB),Safe,Reason,Status
+1,15.978729248046875,4.0,6.370704650878906,6.0,true,Preflight passed,COMPLETED
+2,16.05760955810547,8.0,10.3707275390625,10.0,true,Preflight passed,COMPLETED
+4,16.27307891845703,16.0,18.3707275390625,18.0,false,Estimated project budget exceeded; Insufficient available RAM,SKIPPED

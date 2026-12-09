@@ -1,0 +1,5 @@
+Benchmark,Sampled Peak RSS (MiB),Measurement Scope,Budget Usage (%)
+Production Requests and Primes,634.97265625,Notebook Process,3.875565528869629
+Filter Scalability,587.8046875,Notebook Process,3.587675094604492
+Fresh Process Import,468.30859375,Combined Parent and Child,2.8583288192749023
+Concurrent Workload,895.43359375,Combined Parent and Child,5.465292930603027

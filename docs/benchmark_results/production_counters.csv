@@ -1,0 +1,6 @@
+Cache Group,Measured Cold Misses,Warm Preparation Misses,Expected Total Misses,Actual Total Misses
+metadata_options,10,10,20,20
+kpi_temporal,10,10,20,20
+distribution_quality,10,10,20,20
+spatial,10,10,20,20
+explorer,10,10,20,20

@@ -1,0 +1,94 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_by": "ABD Stage 2.10 Session E",
+  "files": {
+    "production_raw.csv": {
+      "size_bytes": 20424,
+      "sha256": "f205f1104b3998fab08c28b5891443e40af9adfb471f4f395c4985aac80e354d"
+    },
+    "production_prime_raw.csv": {
+      "size_bytes": 5785,
+      "sha256": "64a24b0e1bb23a4472de4a5a30ce19779ad5ec7a1e9054458d28d26d2aec95aa"
+    },
+    "production_statistics.csv": {
+      "size_bytes": 2172,
+      "sha256": "e8792cda633b1de18cd3eb9f61168f064b81906a05592545cec8959e4b8d7574"
+    },
+    "production_comparison.csv": {
+      "size_bytes": 869,
+      "sha256": "0c08c32904cd0ceb5ae2f04070a2c4075f68e8855a328a04f21d0207a343699d"
+    },
+    "production_memory.csv": {
+      "size_bytes": 1261,
+      "sha256": "c02964fcb4f67c899166eb7e78674af7531d2ff9f0594c20f3057c373db36f02"
+    },
+    "production_counters.csv": {
+      "size_bytes": 227,
+      "sha256": "3ef1f42a37f33c370cf05a8f2cb6b9d5a57ddbd7730da6cf363610b1993734ff"
+    },
+    "scalability_raw.csv": {
+      "size_bytes": 8995,
+      "sha256": "d8f5b900168a0c5152cce0352e8235b77bda7ded19be472c138fe14ac1840865"
+    },
+    "scalability_statistics.csv": {
+      "size_bytes": 2128,
+      "sha256": "365ba2419f625cae0aeaed9ee56822bee08dce8260a6fe6e82570d569391e8cd"
+    },
+    "scalability_comparison.csv": {
+      "size_bytes": 1120,
+      "sha256": "f6f68b15b8f2b50d9ef6fa1734e424baaca027c259658ba08ca16efdb5c6947d"
+    },
+    "fresh_import_raw.csv": {
+      "size_bytes": 635,
+      "sha256": "90b1c3e4340ed2729b269ae64f178f18955ce8cab93b59ff9e278d13f685542b"
+    },
+    "fresh_import_statistics.csv": {
+      "size_bytes": 341,
+      "sha256": "b7871ab05bd92c58a7c61621f8d9b201fbd4657683fce7410c8d5b890c94c828"
+    },
+    "concurrent_preflight.csv": {
+      "size_bytes": 417,
+      "sha256": "5a1a809b434d674c26b20632e46b246ad71b03c32a439b78f851b816ec1e4dec"
+    },
+    "concurrent_requests.csv": {
+      "size_bytes": 6214,
+      "sha256": "e10c148a6f860e840cd05f88f01d3469ef2f671b07500132d2908ca09e682244"
+    },
+    "concurrent_batches.csv": {
+      "size_bytes": 1114,
+      "sha256": "2026856423309a93e36f0ef59021a46781ed417b26e8db64fd45bc3d25e14c61"
+    },
+    "concurrent_latency.csv": {
+      "size_bytes": 854,
+      "sha256": "097894d1da6c873705bb0124af69a1c888b4b92dbf4807d4ae4258158515a62c"
+    },
+    "concurrent_throughput.csv": {
+      "size_bytes": 534,
+      "sha256": "ff395aa180aeb4f692c02a0c56013b81ee7d87a0d42790e62616409210278e5e"
+    },
+    "concurrency_comparison.csv": {
+      "size_bytes": 714,
+      "sha256": "95307dd038f088bec41c2fab260d89759e51f28ae8d4a3171611b7401c6ceb6e"
+    },
+    "concurrent_resources.csv": {
+      "size_bytes": 283,
+      "sha256": "00c5b25504d7ee5d3209f4477d212d77b2c528e7f8591c24358b0b3300a47b3d"
+    },
+    "resource_overview.csv": {
+      "size_bytes": 369,
+      "sha256": "1793ae0a88d6b8e99758a0f0959657d99e01d6d5d8c43d66ea552dd4cc50bb2b"
+    },
+    "historical_comparison.csv": {
+      "size_bytes": 689,
+      "sha256": "12ebdd171c2ffa361007d10c04c07b27a98cb346c9d100bccb44d445127c6240"
+    },
+    "automated_tests.csv": {
+      "size_bytes": 2810,
+      "sha256": "18ae7107e638575f4cce2a9a584075d440d2912050fcb8d0e3b02350b101e307"
+    },
+    "benchmark_report.json": {
+      "size_bytes": 231354,
+      "sha256": "43eb9baac662725d297cc5e73239697bd1f53c3445a7dd579d0fc100b4ce58f5"
+    }
+  }
+}
