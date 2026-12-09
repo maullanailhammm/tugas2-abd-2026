@@ -1,0 +1,51 @@
+# Git
+.git/
+.github/
+.gitignore
+
+# Python environment
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Jupyter notebooks
+notebooks/
+**/.ipynb_checkpoints/
+
+# Local datasets
+data/raw/
+data/processed/
+
+# Documentation
+docs/
+
+# Development and testing
+tests/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+requirements-dev.txt
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Temporary files
+**/*.log
+**/*.tmp
+**/*.temp
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
