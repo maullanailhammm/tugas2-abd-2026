@@ -38,6 +38,7 @@ import streamlit as st
 
 from . import queries as query_module
 from . import utils as utils_module
+from . import data_source as data_source_module
 from . import runtime_config
 
 
@@ -102,12 +103,16 @@ FINGERPRINT_BACKEND_PATHS = (
 
     CACHE_MODULE_PATH,
 
+    Path(data_source_module.__file__).resolve(),
+
     Path(runtime_config.__file__).resolve(),
 )
 
 QueryEngine = query_module.QueryEngine
 
 QueryFilters = query_module.QueryFilters
+
+DATA_SOURCE = data_source_module.resolve_data_source()
 
 DEFAULT_FILTERS = query_module.DEFAULT_FILTERS
 
@@ -332,6 +337,12 @@ def build_fingerprint_snapshot(data_paths, backend_paths, root, runtime):
 
 
 def snapshot_stats_unchanged(snapshot):
+    if "stat_tokens" not in snapshot:
+        return (
+            snapshot.get("source_identity")
+            == DATA_SOURCE.identity()
+        )
+
     try:
         return all((file_stat_token(path) == token for path, token in snapshot['stat_tokens'].items()))
     except OSError:
@@ -360,23 +371,84 @@ def initialize_cache_snapshot():
             "Unexpected transformation module path."
         )
 
-    snapshot = build_fingerprint_snapshot(
+    if DATA_SOURCE.is_remote:
+        metadata_bytes = DATA_SOURCE.read_small_artifact_bytes(
+            "metadata.json"
+        )
 
-        FINGERPRINT_DATA_PATHS,
+        try:
+            metadata = json.loads(metadata_bytes)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                "Pinned dataset metadata is not valid JSON."
+            ) from exc
 
-        FINGERPRINT_BACKEND_PATHS,
+        data_manifest = {
+            "source": DATA_SOURCE.identity(),
+            "metadata.json": hashlib.sha256(
+                metadata_bytes
+            ).hexdigest(),
+        }
 
-        PROJECT_ROOT,
+        for filename in (
+            path.name for path in DATASET_PATHS.values()
+        ):
+            expected_file = metadata.get(
+                "files",
+                {},
+            ).get(filename)
+            if not isinstance(expected_file, dict):
+                raise RuntimeError(
+                    f"Pinned dataset metadata is missing {filename}."
+                )
 
-        runtime_identity(),
-    )
+            expected_hash = expected_file.get("sha256")
+            expected_size = expected_file.get("size_bytes")
+            if (
+                not isinstance(expected_hash, str)
+                or len(expected_hash) != 64
+                or any(
+                    character not in "0123456789abcdef"
+                    for character in expected_hash.lower()
+                )
+                or type(expected_size) is not int
+                or expected_size <= 0
+            ):
+                raise RuntimeError(
+                    f"Invalid metadata entry for {filename}."
+                )
 
-    with METADATA_PATH.open(
-        "r",
-        encoding="utf-8",
-    ) as file:
+            data_manifest[
+                DATA_SOURCE.artifact_uri(filename)
+            ] = expected_hash.lower()
 
-        metadata = json.load(file)
+        backend_manifest = hash_file_group(
+            FINGERPRINT_BACKEND_PATHS,
+            PROJECT_ROOT,
+        )
+        runtime = runtime_identity()
+        fingerprints = fingerprint_from_manifests(
+            data_manifest,
+            backend_manifest,
+            runtime,
+        )
+        snapshot = {
+            "data_manifest": data_manifest,
+            "backend_manifest": backend_manifest,
+            "runtime": runtime,
+            "fingerprints": fingerprints,
+            "source_identity": DATA_SOURCE.identity(),
+        }
+    else:
+        snapshot = build_fingerprint_snapshot(
+            FINGERPRINT_DATA_PATHS,
+            FINGERPRINT_BACKEND_PATHS,
+            PROJECT_ROOT,
+            runtime_identity(),
+        )
+
+        metadata_bytes = METADATA_PATH.read_bytes()
+        metadata = json.loads(metadata_bytes)
 
     if metadata.get("metadata_version") != "1.0.0":
 
@@ -384,37 +456,28 @@ def initialize_cache_snapshot():
             "Unsupported processed metadata version."
         )
 
-    for path in DATASET_PATHS.values():
+    if not DATA_SOURCE.is_remote:
+        for path in DATASET_PATHS.values():
+            relative_name = path.relative_to(
+                PROJECT_ROOT
+            ).as_posix()
+            actual_hash = snapshot["data_manifest"][
+                relative_name
+            ]
+            expected_file = metadata["files"][path.name]
 
-        relative_name = (
-            path.relative_to(PROJECT_ROOT).as_posix()
-        )
+            if actual_hash != expected_file["sha256"]:
+                raise RuntimeError(
+                    f"Dataset hash mismatch: {path.name}"
+                )
 
-        actual_hash = snapshot["data_manifest"][
-            relative_name
-        ]
-
-        expected_file = metadata["files"][
-            path.name
-        ]
-
-        if actual_hash != expected_file["sha256"]:
-
-            raise RuntimeError(
-
-                f"Dataset hash mismatch: {path.name}"
-            )
-
-        actual_size = snapshot["stat_tokens"][
-            str(path.resolve())
-        ][0]
-
-        if actual_size != expected_file["size_bytes"]:
-
-            raise RuntimeError(
-
-                f"Dataset size mismatch: {path.name}"
-            )
+            actual_size = snapshot["stat_tokens"][
+                str(path.resolve())
+            ][0]
+            if actual_size != expected_file["size_bytes"]:
+                raise RuntimeError(
+                    f"Dataset size mismatch: {path.name}"
+                )
 
     if not snapshot_stats_unchanged(snapshot):
 
@@ -487,7 +550,11 @@ def cache_key_digest(key):
 # ====================================================================
 
 def open_query_engine():
-    return QueryEngine.from_parquet(PROCESSED_DIR, memory_limit=DUCKDB_MEMORY_LIMIT, threads=DUCKDB_THREADS)
+    return QueryEngine.from_data_source(
+        DATA_SOURCE,
+        memory_limit=DUCKDB_MEMORY_LIMIT,
+        threads=DUCKDB_THREADS,
+    )
 
 
 @contextmanager
@@ -599,7 +666,19 @@ def validate_cache_payload(value, group):
 
 def ensure_active_cache_snapshot():
     if not snapshot_stats_unchanged(ACTIVE_CACHE_SNAPSHOT):
-        raise RuntimeError('Dataset or backend files changed. Revalidate the dataset and restart the application before continuing.')
+        raise RuntimeError(
+            "Dataset or backend files changed, including source "
+            "configuration. Revalidate the source and restart "
+            "the application."
+        )
+    if (
+        ACTIVE_CACHE_SNAPSHOT.get("source_identity")
+        != DATA_SOURCE.identity()
+        and "source_identity" in ACTIVE_CACHE_SNAPSHOT
+    ):
+        raise RuntimeError(
+            "Dataset source configuration changed. Restart the application."
+        )
     if runtime_identity() != ACTIVE_CACHE_SNAPSHOT['runtime']:
         raise RuntimeError('Runtime identity changed. Restart the application.')
 
@@ -889,6 +968,9 @@ def get_cache_info():
 
         "module_version":
             __version__,
+
+        "data_source":
+            DATA_SOURCE.identity(),
 
         "runtime_profile":
             RUNTIME_PROFILE.diagnostics(),

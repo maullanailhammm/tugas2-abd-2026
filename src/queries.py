@@ -904,6 +904,59 @@ class QueryEngine:
                     f"Required Parquet file not found: {path}"
                 )
 
+        return cls._from_artifact_uris(
+            {
+                view_name: path.as_posix()
+                for view_name, path in paths.items()
+            },
+            memory_limit=memory_limit,
+            threads=threads,
+        )
+
+    @classmethod
+    def from_data_source(
+        cls,
+        data_source,
+        *,
+        memory_limit="4GB",
+        threads=4,
+    ):
+        """Create views from a configured local or remote data source."""
+        validate_bounded_integer(
+            threads,
+            "DuckDB threads",
+            1,
+            128,
+        )
+
+        artifact_uris = {
+            view_name: data_source.artifact_uri(filename)
+            for view_name, filename in PROCESSED_FILES.items()
+        }
+
+        if not data_source.is_remote:
+            for uri in artifact_uris.values():
+                if not Path(uri).is_file():
+                    raise FileNotFoundError(
+                        f"Required Parquet file not found: {uri}"
+                    )
+
+        return cls._from_artifact_uris(
+            artifact_uris,
+            memory_limit=memory_limit,
+            threads=threads,
+            configure_connection=data_source.configure_connection,
+        )
+
+    @classmethod
+    def _from_artifact_uris(
+        cls,
+        artifact_uris,
+        *,
+        memory_limit,
+        threads,
+        configure_connection=None,
+    ):
         connection = duckdb.connect(
             database=":memory:",
             config={
@@ -915,10 +968,13 @@ class QueryEngine:
 
         try:
 
-            for view_name, path in paths.items():
+            if configure_connection is not None:
+                configure_connection(connection)
+
+            for view_name, uri in artifact_uris.items():
 
                 connection.read_parquet(
-                    path.as_posix()
+                    uri
                 ).create_view(
                     view_name,
                     replace=True

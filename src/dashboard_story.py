@@ -112,24 +112,37 @@ def score(actual, predicted):
 
 def load_model_results(
     report_path,
-    processed_dir,
+    processed_dir=None,
+    *,
+    data_source=None,
 ):
 
     """Validate Notebook 10's fixed historical holdout."""
-
-    processed_dir = Path(processed_dir)
 
     report = json.loads(
         read_small(report_path)
     )
 
-    metadata_bytes = read_small(
-        processed_dir / "metadata.json"
-    )
+    if data_source is None:
+        if processed_dir is None:
+            raise ValueError(
+                "A local processed directory or data source is required."
+            )
 
-    calendar_bytes = read_small(
-        processed_dir / "temporal_calendar.parquet"
-    )
+        processed_dir = Path(processed_dir)
+        metadata_bytes = read_small(
+            processed_dir / "metadata.json"
+        )
+        calendar_bytes = read_small(
+            processed_dir / "temporal_calendar.parquet"
+        )
+    else:
+        metadata_bytes = data_source.read_small_artifact_bytes(
+            "metadata.json"
+        )
+        calendar_bytes = data_source.read_small_artifact_bytes(
+            "temporal_calendar.parquet"
+        )
 
     metadata = json.loads(metadata_bytes)
 
@@ -673,7 +686,7 @@ def model_figures(report):
 # Advanced Analytics Dashboard Section
 # ============================================================
 
-def render_model(root):
+def render_model(root, *, data_source=None):
 
     import streamlit as st
 
@@ -703,9 +716,10 @@ def render_model(root):
             / "model_results"
             / "advanced_analytics_results.json",
 
-            Path(root)
-            / "data"
-            / "processed",
+            Path(root) / "data" / "processed"
+            if data_source is None
+            else None,
+            data_source=data_source,
         )
 
     except (

@@ -1506,23 +1506,30 @@ def explorer_view(cache, filters):
 def main():
 
     # --------------------------------------------------------
-    # Dataset Availability Validation
+    # Data Source Configuration
     # --------------------------------------------------------
 
-    missing = [
-        name
-        for name in REQUIRED
-        if not (PROCESSED / name).is_file()
-    ]
-
-    if missing:
-
-        st.error(
-            "Missing local processed dataset files: "
-            + ", ".join(missing)
-        )
-
+    from src.data_source import DataSourceError, resolve_data_source
+    try:
+        data_source = resolve_data_source()
+    except DataSourceError as exc:
+        st.error("Data source configuration failed.")
+        st.exception(exc)
         st.stop()
+
+    if not data_source.is_remote:
+        missing = [
+            name
+            for name in REQUIRED
+            if not (PROCESSED / name).is_file()
+        ]
+
+        if missing:
+            st.error(
+                "Missing local processed dataset files: "
+                + ", ".join(missing)
+            )
+            st.stop()
 
     # --------------------------------------------------------
     # Backend Initialization
@@ -1720,7 +1727,10 @@ def main():
 
         elif section == SECTIONS[4]:
 
-            story.render_model(ROOT)
+            story.render_model(
+                ROOT,
+                data_source=cache.DATA_SOURCE,
+            )
 
 
         # ----------------------------------------------------
@@ -1753,6 +1763,10 @@ def main():
 
                     "runtime_profile": (
                         info["runtime_profile"]
+                    ),
+
+                    "data_source": (
+                        info["data_source"]
                     ),
 
                     "fingerprints": (

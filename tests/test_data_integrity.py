@@ -53,7 +53,7 @@ class TestDataIntegrity(unittest.TestCase):
                     expected,
                 )
 
-        self.assertEqual(len(EXPECTED_BACKEND_SOURCE_SHA256), 4)
+        self.assertEqual(len(EXPECTED_BACKEND_SOURCE_SHA256), 5)
 
         for filename, expected in EXPECTED_BACKEND_SOURCE_SHA256.items():
             with self.subTest(file=filename):

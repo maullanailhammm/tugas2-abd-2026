@@ -275,6 +275,12 @@ EXPECTED_SIGNATURES = {
 }
 
 # Approved source content: normalize only CRLF to LF for Git portability.
-EXPECTED_BACKEND_SOURCE_SHA256 = {'src/cache.py': '96aeb30731cd0c0b8e771e45a15727ebaaa748ababf179fa715fa8b48b3315c5', 'src/runtime_config.py': 'f14fdfdb5d9ddc78a4540e3ba3e55515d182ca273d35bf7250002809e8e395b4', 'src/queries.py': '733dbcc82f08e74ca2e602fd9fbd31a482d4e69fa489468d480106701f08ab08', 'src/utils.py': 'd208716d2e695e70d4f3d8b3ff34877ecaf57ee5792176b2e603af39bc88a64b'}
+EXPECTED_BACKEND_SOURCE_SHA256 = {
+    'src/cache.py': 'be07cc8186988e370d4e81ef1da58999c4503566be8a9ae01600d128b9591873',
+    'src/data_source.py': '15a7e81dfd9e8e955e12f228bc3514518c60ad6273d1a4466cb93c00aed9509c',
+    'src/runtime_config.py': 'f14fdfdb5d9ddc78a4540e3ba3e55515d182ca273d35bf7250002809e8e395b4',
+    'src/queries.py': '24b5f358d48ddfe13b57a35defacbfb2ea645cabf3e46e77dff1fdf249af5200',
+    'src/utils.py': 'd208716d2e695e70d4f3d8b3ff34877ecaf57ee5792176b2e603af39bc88a64b',
+}
 
 EXPECTED_DATASET_FINGERPRINT = PHASE2_FINGERPRINTS["dataset"]
