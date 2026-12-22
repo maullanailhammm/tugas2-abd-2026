@@ -1,14 +1,21 @@
-# Runtime dependencies
--r requirements.txt
+# ============================================================
+# Global Earthquake Analytics Dashboard
+# Runtime Dependencies
+# Python 3.13.3 - Local Development Baseline
+# ============================================================
 
-# Jupyter Notebook
-jupyter
-ipykernel
-ipython
-nbformat>=4.2.0
+# Dashboard Framework
+streamlit==1.68.0
 
-# Testing
-pytest
+# Big Data Processing and Query Engine
+duckdb==2.0.1
+polars==2.2.0
+pyarrow==26.0.1
 
-# Performance monitoring
-psutil
+# Data Visualization
+plotly==7.2.0
+altair==6.3.0
+
+# Numerical Computing and Advanced Analytics
+numpy==2.5.5
+scikit-learn==1.9.1

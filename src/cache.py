@@ -3,7 +3,7 @@ Reusable analytical caching backend.
 
 Project: Global Earthquake Analytics Dashboard
 Module: src.cache
-Version: 1.0.0
+Version: 1.1.0
 
 Uses bounded Streamlit data caching with DuckDB
 queries and Polars transformations.
@@ -20,7 +20,7 @@ intended for dashboard integration.
 from pathlib import Path
 from datetime import date, datetime
 from dataclasses import asdict, fields
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from importlib import metadata as package_metadata
 from decimal import Decimal
 from threading import Lock
@@ -29,7 +29,6 @@ from copy import deepcopy
 import hashlib
 import json
 import math
-import os
 import pickle
 import platform
 
@@ -39,9 +38,10 @@ import streamlit as st
 
 from . import queries as query_module
 from . import utils as utils_module
+from . import runtime_config
 
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 CACHE_IMPLEMENTATION_VERSION = __version__
 
@@ -101,6 +101,8 @@ FINGERPRINT_BACKEND_PATHS = (
     UTILS_MODULE_PATH,
 
     CACHE_MODULE_PATH,
+
+    Path(runtime_config.__file__).resolve(),
 )
 
 QueryEngine = query_module.QueryEngine
@@ -113,12 +115,11 @@ DEFAULT_EXCLUDE_SENTINEL = (
     query_module.DEFAULT_EXCLUDE_SENTINEL
 )
 
-DUCKDB_MEMORY_LIMIT = "4GB"
+RUNTIME_PROFILE = runtime_config.resolve_profile()
 
-DUCKDB_THREADS = min(
-    4,
-    os.cpu_count() or 1,
-)
+DUCKDB_MEMORY_LIMIT = RUNTIME_PROFILE.memory_limit
+DUCKDB_THREADS = RUNTIME_PROFILE.threads
+QUERY_GATE = Lock()
 
 __all__ = [
 
@@ -149,10 +150,12 @@ __all__ = [
 CACHE_POLICIES = {'metadata_options': {'enabled': True, 'ttl': 3600, 'max_entries': 8}, 'kpi_temporal': {'enabled': True, 'ttl': 900, 'max_entries': 32}, 'distribution_quality': {'enabled': True, 'ttl': 900, 'max_entries': 32}, 'spatial': {'enabled': True, 'ttl': 600, 'max_entries': 16}, 'explorer': {'enabled': True, 'ttl': 300, 'max_entries': 32}, 'csv_export': {'enabled': False, 'ttl': None, 'max_entries': None}, 'full_fact_dataset': {'enabled': False, 'ttl': None, 'max_entries': None}}
 
 
+CACHE_POLICIES = runtime_config.apply_cache_capacity(CACHE_POLICIES, RUNTIME_PROFILE)
+
 CACHE_KEY_SCHEMA_VERSION = '1.0.0'
 
 
-CACHE_RESULT_MAX_BYTES = 16 * 1024 ** 2
+CACHE_RESULT_MAX_BYTES = RUNTIME_PROFILE.max_payload_bytes
 
 
 CACHE_GROUP_ROW_LIMITS = {'metadata_options': 1000, 'kpi_temporal': 298, 'distribution_quality': 5000, 'spatial': 16200, 'explorer': 500}
@@ -306,7 +309,7 @@ def hash_file_group(paths, root):
 
 def runtime_identity():
     packages = ('duckdb', 'polars', 'pyarrow', 'streamlit', 'numpy')
-    return {'python': platform.python_version(), **{name: package_metadata.version(name) for name in packages}}
+    return {'python': platform.python_version(), **{name: package_metadata.version(name) for name in packages}, 'runtime_profile': RUNTIME_PROFILE.diagnostics()}
 
 
 def fingerprint_from_manifests(data_manifest, backend_manifest, runtime):
@@ -491,8 +494,11 @@ def open_query_engine():
 def managed_query_engine():
     if not snapshot_stats_unchanged(ACTIVE_CACHE_SNAPSHOT):
         raise RuntimeError('Cache snapshot changed. Verify and refresh before querying.')
-    with open_query_engine() as engine:
-        yield engine
+    with (QUERY_GATE if RUNTIME_PROFILE.serialize_queries else nullcontext()):
+        if not snapshot_stats_unchanged(ACTIVE_CACHE_SNAPSHOT):
+            raise RuntimeError('Cache snapshot changed while waiting for query.')
+        with open_query_engine() as engine:
+            yield engine
 
 
 def execute_uncached(operation, filters=None):
@@ -587,7 +593,7 @@ def validate_cache_payload(value, group):
     inspect_value(value)
     serialized = pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL)
     if len(serialized) > CACHE_RESULT_MAX_BYTES:
-        raise ValueError('Serialized payload exceeds 16 MiB per cache entry.')
+        raise ValueError(f'Serialized payload exceeds {CACHE_RESULT_MAX_BYTES // 1024**2} MiB per cache entry.')
     return len(serialized)
 
 
@@ -883,6 +889,9 @@ def get_cache_info():
 
         "module_version":
             __version__,
+
+        "runtime_profile":
+            RUNTIME_PROFILE.diagnostics(),
 
         "key_schema_version":
             CACHE_KEY_SCHEMA_VERSION,

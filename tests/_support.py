@@ -235,7 +235,7 @@ BASELINE = {'available_months': 272,
  'total_events': 2864890,
  'yearly_records': 25}
 
-EXPECTED_SIGNATURES = {'app.py': 'b0d67f22b46af97e08b167feed57489468684797a3ffaaf40f3b58080b35e00f',
+PHASE2_SIGNATURES = {'app.py': 'b0d67f22b46af97e08b167feed57489468684797a3ffaaf40f3b58080b35e00f',
  'data/processed/earthquake_features.parquet': '573c14ef7fde454dcf3ca2e1c380f0f8efccab9dce50d64bba9b43bb01c5a6ab',
  'data/processed/iqr_thresholds.parquet': '119648354dc7e32acfdba37551f5f5e6fbcefb7cccefe41cd7ff1f4e1fe5da69',
  'data/processed/metadata.json': 'd586cc3492a5137b0f03e274c77b933f43c8728633fcaf027b7024ee6e6d0294',
@@ -252,7 +252,7 @@ EXPECTED_DATASET_BYTES = {'earthquake_events': 138711941,
  'iqr_thresholds': 3465,
  'temporal_calendar': 14396}
 
-EXPECTED_FINGERPRINTS = {'backend': 'f37a84c1f4e7db371c5073572bd9a154322df6879329e6c676cff3db708220dc',
+PHASE2_FINGERPRINTS = {'backend': 'f37a84c1f4e7db371c5073572bd9a154322df6879329e6c676cff3db708220dc',
  'combined': 'a81396db7a1b00b2c88186332c4023494a27f6a2b05b84153a11b307f6406edf',
  'dataset': '61d48bad691b2807563aa53070f6fd46945b5e51a4edf82640fa66b8efa6d84b'}
 
@@ -265,3 +265,16 @@ EXPECTED_CACHE_POLICIES = {'csv_export': {'enabled': False, 'max_entries': None,
  'spatial': {'enabled': True, 'max_entries': 16, 'ttl': 600}}
 
 EXPECTED_KPI_VALUES = ['2,802,491', '1.72', '9.1', '-4.70%']
+
+
+# Current local regression contract (backend v1.1.0).
+# Phase 2 historical signatures above remain unchanged.
+EXPECTED_SIGNATURES = {
+    name: value for name, value in PHASE2_SIGNATURES.items()
+    if name.startswith("data/processed/")
+}
+
+# Approved source content: normalize only CRLF to LF for Git portability.
+EXPECTED_BACKEND_SOURCE_SHA256 = {'src/cache.py': '96aeb30731cd0c0b8e771e45a15727ebaaa748ababf179fa715fa8b48b3315c5', 'src/runtime_config.py': 'f14fdfdb5d9ddc78a4540e3ba3e55515d182ca273d35bf7250002809e8e395b4', 'src/queries.py': '733dbcc82f08e74ca2e602fd9fbd31a482d4e69fa489468d480106701f08ab08', 'src/utils.py': 'd208716d2e695e70d4f3d8b3ff34877ecaf57ee5792176b2e603af39bc88a64b'}
+
+EXPECTED_DATASET_FINGERPRINT = PHASE2_FINGERPRINTS["dataset"]

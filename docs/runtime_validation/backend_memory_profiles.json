@@ -1,0 +1,405 @@
+{
+  "status": "PASSED",
+  "created_at_utc": "2026-12-19T13:48:40.973123+00:00",
+  "method": "Single fresh worker per profile; 25 ms sampled worker RSS; not Streamlit server, concurrency, or a cloud memory cap. Results retained for parity; timing not a repeated formal benchmark.",
+  "dataset_fingerprint": "61d48bad691b2807563aa53070f6fd46945b5e51a4edf82640fa66b8efa6d84b",
+  "parity_cases": [
+    "global/metadata_options",
+    "default/kpi_temporal",
+    "default/distribution_quality",
+    "default/spatial",
+    "default/explorer",
+    "shallow_2020/kpi_temporal",
+    "shallow_2020/distribution_quality",
+    "shallow_2020/spatial",
+    "shallow_2020/explorer",
+    "empty/kpi_temporal",
+    "empty/distribution_quality",
+    "empty/spatial",
+    "empty/explorer",
+    "year_2020/kpi_temporal",
+    "default/csv_export"
+  ],
+  "profiles": {
+    "local": {
+      "timings": [
+        {
+          "case": "global/metadata_options",
+          "cold_ms": 314.8927000002004,
+          "warm_ms": 8.821599999464524,
+          "payload_bytes": 34500
+        },
+        {
+          "case": "default/kpi_temporal",
+          "cold_ms": 446.1193999995885,
+          "warm_ms": 9.9196999999549,
+          "payload_bytes": 93688
+        },
+        {
+          "case": "default/distribution_quality",
+          "cold_ms": 1454.7820999996475,
+          "warm_ms": 9.643299999879673,
+          "payload_bytes": 870265
+        },
+        {
+          "case": "default/spatial",
+          "cold_ms": 556.1624000001757,
+          "warm_ms": 13.171399999919231,
+          "payload_bytes": 1686033
+        },
+        {
+          "case": "default/explorer",
+          "cold_ms": 333.80510000006325,
+          "warm_ms": 9.557800000038696,
+          "payload_bytes": 49170
+        },
+        {
+          "case": "shallow_2020/kpi_temporal",
+          "cold_ms": 331.174099999771,
+          "warm_ms": 9.344899999632617,
+          "payload_bytes": 15235
+        },
+        {
+          "case": "shallow_2020/distribution_quality",
+          "cold_ms": 303.5213000002841,
+          "warm_ms": 10.500600000341365,
+          "payload_bytes": 767849
+        },
+        {
+          "case": "shallow_2020/spatial",
+          "cold_ms": 213.88709999973798,
+          "warm_ms": 11.97050000064337,
+          "payload_bytes": 1183713
+        },
+        {
+          "case": "shallow_2020/explorer",
+          "cold_ms": 135.84649999938847,
+          "warm_ms": 11.28789999984292,
+          "payload_bytes": 50164
+        },
+        {
+          "case": "empty/kpi_temporal",
+          "cold_ms": 184.71109999973123,
+          "warm_ms": 9.57620000008319,
+          "payload_bytes": 97345
+        },
+        {
+          "case": "empty/distribution_quality",
+          "cold_ms": 292.75850000067294,
+          "warm_ms": 24.282100000164064,
+          "payload_bytes": 22896
+        },
+        {
+          "case": "empty/spatial",
+          "cold_ms": 182.51259999942704,
+          "warm_ms": 15.475399999559158,
+          "payload_bytes": 5455
+        },
+        {
+          "case": "empty/explorer",
+          "cold_ms": 142.11520000026212,
+          "warm_ms": 8.974600000328792,
+          "payload_bytes": 3372
+        },
+        {
+          "case": "year_2020/kpi_temporal",
+          "cold_ms": 194.14990000041144,
+          "warm_ms": 10.655799999767623,
+          "payload_bytes": 15247
+        }
+      ],
+      "export_ms": 1590.5575000006138,
+      "info": {
+        "module_version": "1.1.0",
+        "runtime_profile": {
+          "name": "local",
+          "memory_limit": "4GB",
+          "threads": 4,
+          "cache_entries": {
+            "metadata_options": 8,
+            "kpi_temporal": 32,
+            "distribution_quality": 32,
+            "spatial": 16,
+            "explorer": 32
+          },
+          "max_payload_bytes": 16777216,
+          "serialize_queries": false
+        },
+        "key_schema_version": "1.0.0",
+        "fingerprints": {
+          "dataset": "61d48bad691b2807563aa53070f6fd46945b5e51a4edf82640fa66b8efa6d84b",
+          "backend": "7f72f85585bcb264580ee120fb12768c99564f39721a925dfd58f9c236396ee2",
+          "combined": "633e233b2b69385a39bafad9ea45bf4e4b4440497ff09533b7ad25a492fee420"
+        },
+        "runtime": {
+          "python": "3.13.3",
+          "duckdb": "2.0.1",
+          "polars": "2.2.0",
+          "pyarrow": "26.0.1",
+          "streamlit": "1.68.0",
+          "numpy": "2.5.5",
+          "runtime_profile": {
+            "name": "local",
+            "memory_limit": "4GB",
+            "threads": 4,
+            "cache_entries": {
+              "metadata_options": 8,
+              "kpi_temporal": 32,
+              "distribution_quality": 32,
+              "spatial": 16,
+              "explorer": 32
+            },
+            "max_payload_bytes": 16777216,
+            "serialize_queries": false
+          }
+        },
+        "policies": {
+          "metadata_options": {
+            "enabled": true,
+            "ttl": 3600,
+            "max_entries": 8
+          },
+          "kpi_temporal": {
+            "enabled": true,
+            "ttl": 900,
+            "max_entries": 32
+          },
+          "distribution_quality": {
+            "enabled": true,
+            "ttl": 900,
+            "max_entries": 32
+          },
+          "spatial": {
+            "enabled": true,
+            "ttl": 600,
+            "max_entries": 16
+          },
+          "explorer": {
+            "enabled": true,
+            "ttl": 300,
+            "max_entries": 32
+          },
+          "csv_export": {
+            "enabled": false,
+            "ttl": null,
+            "max_entries": null
+          },
+          "full_fact_dataset": {
+            "enabled": false,
+            "ttl": null,
+            "max_entries": null
+          }
+        },
+        "active_groups": [
+          "metadata_options",
+          "kpi_temporal",
+          "distribution_quality",
+          "spatial",
+          "explorer"
+        ],
+        "miss_counts": {
+          "metadata_options": 1,
+          "kpi_temporal": 4,
+          "distribution_quality": 3,
+          "spatial": 3,
+          "explorer": 3
+        },
+        "max_payload_bytes": 16777216,
+        "max_entries": 120
+      },
+      "peak_sampled_rss_mib": 1017.2578125,
+      "rss_samples": 264,
+      "elapsed_seconds": 9.564141899999413
+    },
+    "constrained": {
+      "timings": [
+        {
+          "case": "global/metadata_options",
+          "cold_ms": 452.0977000001949,
+          "warm_ms": 9.932199999639124,
+          "payload_bytes": 34500
+        },
+        {
+          "case": "default/kpi_temporal",
+          "cold_ms": 973.9301999998133,
+          "warm_ms": 8.76220000009198,
+          "payload_bytes": 93688
+        },
+        {
+          "case": "default/distribution_quality",
+          "cold_ms": 2477.1072000003187,
+          "warm_ms": 9.88619999952789,
+          "payload_bytes": 870265
+        },
+        {
+          "case": "default/spatial",
+          "cold_ms": 1447.7114000001166,
+          "warm_ms": 10.655499999302265,
+          "payload_bytes": 1686033
+        },
+        {
+          "case": "default/explorer",
+          "cold_ms": 869.7582000004331,
+          "warm_ms": 8.982100000139326,
+          "payload_bytes": 49170
+        },
+        {
+          "case": "shallow_2020/kpi_temporal",
+          "cold_ms": 259.90660000024945,
+          "warm_ms": 10.572899999715446,
+          "payload_bytes": 15235
+        },
+        {
+          "case": "shallow_2020/distribution_quality",
+          "cold_ms": 406.004500000563,
+          "warm_ms": 10.452800000166462,
+          "payload_bytes": 767849
+        },
+        {
+          "case": "shallow_2020/spatial",
+          "cold_ms": 236.82040000039706,
+          "warm_ms": 10.792500000206928,
+          "payload_bytes": 1183713
+        },
+        {
+          "case": "shallow_2020/explorer",
+          "cold_ms": 155.13599999940197,
+          "warm_ms": 8.965600000010454,
+          "payload_bytes": 50164
+        },
+        {
+          "case": "empty/kpi_temporal",
+          "cold_ms": 181.41800000012154,
+          "warm_ms": 9.762799999407434,
+          "payload_bytes": 97345
+        },
+        {
+          "case": "empty/distribution_quality",
+          "cold_ms": 302.36710000008316,
+          "warm_ms": 11.349200000040582,
+          "payload_bytes": 22896
+        },
+        {
+          "case": "empty/spatial",
+          "cold_ms": 114.7939000002225,
+          "warm_ms": 8.662700000058976,
+          "payload_bytes": 5455
+        },
+        {
+          "case": "empty/explorer",
+          "cold_ms": 137.39470000018628,
+          "warm_ms": 12.488200000007055,
+          "payload_bytes": 3372
+        },
+        {
+          "case": "year_2020/kpi_temporal",
+          "cold_ms": 230.2813000005699,
+          "warm_ms": 8.723099999770056,
+          "payload_bytes": 15247
+        }
+      ],
+      "export_ms": 3548.3329999997295,
+      "info": {
+        "module_version": "1.1.0",
+        "runtime_profile": {
+          "name": "constrained",
+          "memory_limit": "512MB",
+          "threads": 1,
+          "cache_entries": {
+            "metadata_options": 2,
+            "kpi_temporal": 4,
+            "distribution_quality": 2,
+            "spatial": 2,
+            "explorer": 4
+          },
+          "max_payload_bytes": 4194304,
+          "serialize_queries": true
+        },
+        "key_schema_version": "1.0.0",
+        "fingerprints": {
+          "dataset": "61d48bad691b2807563aa53070f6fd46945b5e51a4edf82640fa66b8efa6d84b",
+          "backend": "05de801deeee3f89a856089d8cb3682d27b45bd69df06b4452c07afc48325216",
+          "combined": "ff2ea56b0468585aca28299453d510e10bb8a7adc9e5f4a708a9fb6928ded740"
+        },
+        "runtime": {
+          "python": "3.13.3",
+          "duckdb": "2.0.1",
+          "polars": "2.2.0",
+          "pyarrow": "26.0.1",
+          "streamlit": "1.68.0",
+          "numpy": "2.5.5",
+          "runtime_profile": {
+            "name": "constrained",
+            "memory_limit": "512MB",
+            "threads": 1,
+            "cache_entries": {
+              "metadata_options": 2,
+              "kpi_temporal": 4,
+              "distribution_quality": 2,
+              "spatial": 2,
+              "explorer": 4
+            },
+            "max_payload_bytes": 4194304,
+            "serialize_queries": true
+          }
+        },
+        "policies": {
+          "metadata_options": {
+            "enabled": true,
+            "ttl": 3600,
+            "max_entries": 2
+          },
+          "kpi_temporal": {
+            "enabled": true,
+            "ttl": 900,
+            "max_entries": 4
+          },
+          "distribution_quality": {
+            "enabled": true,
+            "ttl": 900,
+            "max_entries": 2
+          },
+          "spatial": {
+            "enabled": true,
+            "ttl": 600,
+            "max_entries": 2
+          },
+          "explorer": {
+            "enabled": true,
+            "ttl": 300,
+            "max_entries": 4
+          },
+          "csv_export": {
+            "enabled": false,
+            "ttl": null,
+            "max_entries": null
+          },
+          "full_fact_dataset": {
+            "enabled": false,
+            "ttl": null,
+            "max_entries": null
+          }
+        },
+        "active_groups": [
+          "metadata_options",
+          "kpi_temporal",
+          "distribution_quality",
+          "spatial",
+          "explorer"
+        ],
+        "miss_counts": {
+          "metadata_options": 1,
+          "kpi_temporal": 4,
+          "distribution_quality": 3,
+          "spatial": 3,
+          "explorer": 3
+        },
+        "max_payload_bytes": 4194304,
+        "max_entries": 14
+      },
+      "peak_sampled_rss_mib": 697.35546875,
+      "rss_samples": 415,
+      "elapsed_seconds": 13.876560699999573
+    }
+  }
+}

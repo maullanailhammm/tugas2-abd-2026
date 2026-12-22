@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -8,10 +9,10 @@ env/
 venv/
 .venv/
 
-# Jupyter
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# Data
+# Local Datasets
 data/raw/
 data/processed/
 *.parquet
@@ -26,12 +27,13 @@ data/processed/
 *.duckdb.wal
 *.duckdb.tmp/
 
-# Testing
+# Testing and Code Analysis
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
-# Environment
+# Environment and Secrets
 .env
 .env.*
 !.env.example
@@ -46,10 +48,18 @@ htmlcov/
 *.tmp
 *.temp
 
-# OS
+# Operating System
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local Discussion and Audit Files
+/diskusi*.md
+/environment.txt
+
+# Local reference packages; keep these out of project commits.
+/baseline/
+/Regression_Test_Adjustment/
 
 # Benchmark Results Exceptions
 !docs/benchmark_results/**/*.csv

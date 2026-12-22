@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Earthquake",
+  "target": "Monthly catalog earthquake record count",
+  "evaluation_protocol": "Fixed train model, one-step-ahead held-out predictions using observed prior monthly counts",
+  "calendar_policy": "Eligible target and 12 consecutive eligible historical months; no gap imputation",
+  "source_calendar": {
+    "filename": "temporal_calendar.parquet",
+    "size_bytes": 14396,
+    "sha256": "3d29316fa45548bc9cff4d13fa8c4abd607f085658da3af1434fe251e1467a9c"
+  },
+  "source_metadata_sha256": "d586cc3492a5137b0f03e274c77b933f43c8728633fcaf027b7024ee6e6d0294",
+  "feature_columns": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "rolling_mean_3",
+    "rolling_mean_6",
+    "rolling_mean_12",
+    "month_sin",
+    "month_cos"
+  ],
+  "modeling_samples": 246,
+  "train": {
+    "samples": 213,
+    "start": "2002-02-01",
+    "end": "2022-12-01"
+  },
+  "test": {
+    "samples": 33,
+    "start": "2023-01-01",
+    "end": "2025-09-01"
+  },
+  "models": [
+    "Naive (lag 1)",
+    "Seasonal naive (lag 12)",
+    "Ridge Regression"
+  ],
+  "ridge_configuration": {
+    "alpha": 1.0,
+    "scaling": "StandardScaler (train only)",
+    "clip_minimum": 0.0,
+    "test_tuning": false
+  },
+  "negative_ridge_predictions_clipped": 0,
+  "metrics": [
+    {
+      "model": "Naive (lag 1)",
+      "samples": 33,
+      "mae": 1152.5151515151515,
+      "rmse": 1756.5796051107131,
+      "r2": -0.691747442471059
+    },
+    {
+      "model": "Seasonal naive (lag 12)",
+      "samples": 33,
+      "mae": 1221.3030303030303,
+      "rmse": 1589.777848021731,
+      "r2": -0.38571123770389626
+    },
+    {
+      "model": "Ridge Regression",
+      "samples": 33,
+      "mae": 965.4365003125023,
+      "rmse": 1419.6838412303064,
+      "r2": -0.1050530689010718
+    }
+  ],
+  "lowest_observed_mae_model": "Ridge Regression",
+  "lowest_observed_rmse_model": "Ridge Regression",
+  "predictions": [
+    {
+      "period": "2023-01-01",
+      "actual": 11551.0,
+      "naive_lag_1": 12091.0,
+      "seasonal_naive_lag_12": 12231.0,
+      "ridge": 11594.919369555391,
+      "ridge_residual": -43.91936955539131
+    },
+    {
+      "period": "2023-02-01",
+      "actual": 11012.0,
+      "naive_lag_1": 11551.0,
+      "seasonal_naive_lag_12": 11029.0,
+      "ridge": 11329.066961556387,
+      "ridge_residual": -317.06696155638747
+    },
+    {
+      "period": "2023-03-01",
+      "actual": 15034.0,
+      "naive_lag_1": 11012.0,
+      "seasonal_naive_lag_12": 12037.0,
+      "ridge": 11574.386331529717,
+      "ridge_residual": 3459.6136684702833
+    },
+    {
+      "period": "2023-04-01",
+      "actual": 12556.0,
+      "naive_lag_1": 15034.0,
+      "seasonal_naive_lag_12": 11679.0,
+      "ridge": 13637.800394450605,
+      "ridge_residual": -1081.8003944506054
+    },
+    {
+      "period": "2023-05-01",
+      "actual": 11995.0,
+      "naive_lag_1": 12556.0,
+      "seasonal_naive_lag_12": 11408.0,
+      "ridge": 12387.223001303637,
+      "ridge_residual": -392.2230013036369
+    },
+    {
+      "period": "2023-06-01",
+      "actual": 11748.0,
+      "naive_lag_1": 11995.0,
+      "seasonal_naive_lag_12": 11102.0,
+      "ridge": 12395.172203993601,
+      "ridge_residual": -647.1722039936012
+    },
+    {
+      "period": "2023-07-01",
+      "actual": 12162.0,
+      "naive_lag_1": 11748.0,
+      "seasonal_naive_lag_12": 11550.0,
+      "ridge": 12032.620423587854,
+      "ridge_residual": 129.37957641214598
+    },
+    {
+      "period": "2023-08-01",
+      "actual": 12014.0,
+      "naive_lag_1": 12162.0,
+      "seasonal_naive_lag_12": 12213.0,
+      "ridge": 12061.989063684847,
+      "ridge_residual": -47.98906368484677
+    },
+    {
+      "period": "2023-09-01",
+      "actual": 10643.0,
+      "naive_lag_1": 12014.0,
+      "seasonal_naive_lag_12": 12121.0,
+      "ridge": 12054.83536319433,
+      "ridge_residual": -1411.83536319433
+    },
+    {
+      "period": "2023-10-01",
+      "actual": 11206.0,
+      "naive_lag_1": 10643.0,
+      "seasonal_naive_lag_12": 12195.0,
+      "ridge": 11022.545725836027,
+      "ridge_residual": 183.4542741639725
+    },
+    {
+      "period": "2023-11-01",
+      "actual": 10667.0,
+      "naive_lag_1": 11206.0,
+      "seasonal_naive_lag_12": 11893.0,
+      "ridge": 11063.800870727006,
+      "ridge_residual": -396.80087072700553
+    },
+    {
+      "period": "2023-12-01",
+      "actual": 11839.0,
+      "naive_lag_1": 10667.0,
+      "seasonal_naive_lag_12": 12091.0,
+      "ridge": 10721.069925622329,
+      "ridge_residual": 1117.9300743776712
+    },
+    {
+      "period": "2024-01-01",
+      "actual": 11537.0,
+      "naive_lag_1": 11839.0,
+      "seasonal_naive_lag_12": 11551.0,
+      "ridge": 11385.382522636019,
+      "ridge_residual": 151.61747736398138
+    },
+    {
+      "period": "2024-02-01",
+      "actual": 14205.0,
+      "naive_lag_1": 11537.0,
+      "seasonal_naive_lag_12": 11012.0,
+      "ridge": 11285.600174040008,
+      "ridge_residual": 2919.399825959992
+    },
+    {
+      "period": "2024-03-01",
+      "actual": 13192.0,
+      "naive_lag_1": 14205.0,
+      "seasonal_naive_lag_12": 15034.0,
+      "ridge": 13667.139895275184,
+      "ridge_residual": -475.13989527518424
+    },
+    {
+      "period": "2024-04-01",
+      "actual": 13181.0,
+      "naive_lag_1": 13192.0,
+      "seasonal_naive_lag_12": 12556.0,
+      "ridge": 12809.155934725108,
+      "ridge_residual": 371.8440652748923
+    },
+    {
+      "period": "2024-05-01",
+      "actual": 12971.0,
+      "naive_lag_1": 13181.0,
+      "seasonal_naive_lag_12": 11995.0,
+      "ridge": 12945.841886125256,
+      "ridge_residual": 25.15811387474423
+    },
+    {
+      "period": "2024-06-01",
+      "actual": 12399.0,
+      "naive_lag_1": 12971.0,
+      "seasonal_naive_lag_12": 11748.0,
+      "ridge": 12807.915536775698,
+      "ridge_residual": -408.91553677569755
+    },
+    {
+      "period": "2024-07-01",
+      "actual": 12491.0,
+      "naive_lag_1": 12399.0,
+      "seasonal_naive_lag_12": 12162.0,
+      "ridge": 12462.672790657398,
+      "ridge_residual": 28.327209342602146
+    },
+    {
+      "period": "2024-08-01",
+      "actual": 12264.0,
+      "naive_lag_1": 12491.0,
+      "seasonal_naive_lag_12": 12014.0,
+      "ridge": 12487.970058265373,
+      "ridge_residual": -223.97005826537315
+    },
+    {
+      "period": "2024-09-01",
+      "actual": 11564.0,
+      "naive_lag_1": 12264.0,
+      "seasonal_naive_lag_12": 10643.0,
+      "ridge": 11711.171035956342,
+      "ridge_residual": -147.17103595634217
+    },
+    {
+      "period": "2024-10-01",
+      "actual": 11358.0,
+      "naive_lag_1": 11564.0,
+      "seasonal_naive_lag_12": 11206.0,
+      "ridge": 11305.975091632843,
+      "ridge_residual": 52.02490836715697
+    },
+    {
+      "period": "2024-11-01",
+      "actual": 9346.0,
+      "naive_lag_1": 11358.0,
+      "seasonal_naive_lag_12": 10667.0,
+      "ridge": 10957.136338740347,
+      "ridge_residual": -1611.1363387403471
+    },
+    {
+      "period": "2024-12-01",
+      "actual": 12444.0,
+      "naive_lag_1": 9346.0,
+      "seasonal_naive_lag_12": 11839.0,
+      "ridge": 10168.191589731186,
+      "ridge_residual": 2275.8084102688135
+    },
+    {
+      "period": "2025-01-01",
+      "actual": 11058.0,
+      "naive_lag_1": 12444.0,
+      "seasonal_naive_lag_12": 11537.0,
+      "ridge": 11761.853102638202,
+      "ridge_residual": -703.8531026382025
+    },
+    {
+      "period": "2025-02-01",
+      "actual": 10883.0,
+      "naive_lag_1": 11058.0,
+      "seasonal_naive_lag_12": 14205.0,
+      "ridge": 11697.835651258063,
+      "ridge_residual": -814.8356512580631
+    },
+    {
+      "period": "2025-03-01",
+      "actual": 11235.0,
+      "naive_lag_1": 10883.0,
+      "seasonal_naive_lag_12": 13192.0,
+      "ridge": 11818.504485437685,
+      "ridge_residual": -583.5044854376847
+    },
+    {
+      "period": "2025-04-01",
+      "actual": 10665.0,
+      "naive_lag_1": 11235.0,
+      "seasonal_naive_lag_12": 13181.0,
+      "ridge": 12084.313444835558,
+      "ridge_residual": -1419.3134448355577
+    },
+    {
+      "period": "2025-05-01",
+      "actual": 9759.0,
+      "naive_lag_1": 10665.0,
+      "seasonal_naive_lag_12": 12971.0,
+      "ridge": 11672.751878247407,
+      "ridge_residual": -1913.7518782474071
+    },
+    {
+      "period": "2025-06-01",
+      "actual": 10001.0,
+      "naive_lag_1": 9759.0,
+      "seasonal_naive_lag_12": 12399.0,
+      "ridge": 11406.001668335482,
+      "ridge_residual": -1405.0016683354825
+    },
+    {
+      "period": "2025-07-01",
+      "actual": 15550.0,
+      "naive_lag_1": 10001.0,
+      "seasonal_naive_lag_12": 12491.0,
+      "ridge": 11268.245995602192,
+      "ridge_residual": 4281.754004397808
+    },
+    {
+      "period": "2025-08-01",
+      "actual": 11505.0,
+      "naive_lag_1": 15550.0,
+      "seasonal_naive_lag_12": 12264.0,
+      "ridge": 13570.350351637288,
+      "ridge_residual": -2065.3503516372875
+    },
+    {
+      "period": "2025-09-01",
+      "actual": 10402.0,
+      "naive_lag_1": 11505.0,
+      "seasonal_naive_lag_12": 11564.0,
+      "ridge": 11154.34222617008,
+      "ridge_residual": -752.3422261700798
+    }
+  ],
+  "environment": {
+    "python": "3.13.3",
+    "polars": "2.2.0",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "plotly": "7.2.0"
+  },
+  "validation": {
+    "new_unit_tests_passed": 8,
+    "new_unit_tests_total": 8,
+    "notebook_production_parity": true
+  },
+  "limitations": [
+    "Historical catalog coverage is incomplete.",
+    "Results refer to recorded event counts, not individual earthquake prediction or hazard assessment.",
+    "One fixed historical holdout; no claims of future generalization.",
+    "Global Earthquake scope only; not recalculated for interactive filters."
+  ]
+}

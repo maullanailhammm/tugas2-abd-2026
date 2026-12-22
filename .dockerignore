@@ -1,9 +1,10 @@
+
 # Git
 .git/
 .github/
 .gitignore
 
-# Python environment
+# Python Environment
 .venv/
 venv/
 env/
@@ -12,18 +13,31 @@ __pycache__/
 **/*.pyc
 **/*.pyo
 
-# Jupyter notebooks
+# Jupyter Notebook
 notebooks/
 **/.ipynb_checkpoints/
 
-# Local datasets
+# Local Datasets
 data/raw/
 data/processed/
+**/*.parquet
+**/*.csv
+**/*.zip
+**/*.tar.gz
+**/*.7z
 
-# Documentation
-docs/
+# DuckDB Temporary Files
+**/*.duckdb
+**/*.duckdb.wal
+**/*.duckdb.tmp/
 
-# Development and testing
+# Keep only the model report used at application runtime.
+docs/*
+!docs/model_results/
+docs/model_results/*
+!docs/model_results/advanced_analytics_results.json
+
+# Development and Testing
 tests/
 .pytest_cache/
 .ruff_cache/
@@ -35,17 +49,21 @@ requirements-dev.txt
 .vscode/
 .idea/
 
-# Environment and secrets
+# Environment and Secrets
 .env
 .env.*
 .streamlit/secrets.toml
 
-# Temporary files
+# Local Discussion and Audit Files
+diskusi*.md
+environment.txt
+
+# Temporary Files
 **/*.log
 **/*.tmp
 **/*.temp
 
-# Operating system
+# Operating System
 .DS_Store
 Thumbs.db
 Desktop.ini

@@ -1,0 +1,22 @@
+# ============================================================
+# Global Earthquake Analytics Dashboard
+# Development Dependencies
+# ============================================================
+
+# Runtime Dependencies
+-r requirements.txt
+
+# Jupyter Notebook Environment
+jupyter==1.1.1
+ipykernel==7.4.0
+ipython==9.19.1
+nbformat==5.11.1
+
+# Automated Testing
+pytest==9.2.0
+
+# Performance and Resource Monitoring
+psutil==7.2.2
+
+# Static Code Analysis
+ruff==0.17.8

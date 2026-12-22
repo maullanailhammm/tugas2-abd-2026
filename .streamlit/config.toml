@@ -1,0 +1,29 @@
+
+# ============================================================
+# Global Earthquake Analytics Dashboard
+# Streamlit Application Theme
+# ============================================================
+
+[theme]
+
+base = "dark"
+
+primaryColor = "#38BDF8"
+
+backgroundColor = "#0B1120"
+
+secondaryBackgroundColor = "#162033"
+
+textColor = "#E2E8F0"
+
+font = "sans serif"
+
+borderColor = "#334155"
+
+dataframeBorderColor = "#334155"
+
+dataframeHeaderBackgroundColor = "#162033"
+
+baseRadius = "medium"
+
+showSidebarBorder = true

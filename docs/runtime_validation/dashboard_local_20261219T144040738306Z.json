@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-12-19T14:40:40.738306+00:00",
+  "profile": "local",
+  "status": "PASSED",
+  "method": "100 ms sampled Streamlit server process-tree RSS; manually confirmed single-browser dashboard scenarios.",
+  "python": "3.13.3",
+  "sample_interval_seconds": 0.1,
+  "peak_sampled_rss_mib": 218.24,
+  "total_samples": 1144,
+  "scenario_confirmations": {
+    "temporal": true,
+    "distribution": true,
+    "spatial": true,
+    "explorer": true,
+    "advanced_analytics": true,
+    "filtered_analysis": true,
+    "reset_filters": true
+  },
+  "phase_measurements": {
+    "startup": {
+      "samples": 24,
+      "peak_rss_mib": 82.9375
+    },
+    "temporal": {
+      "samples": 912,
+      "peak_rss_mib": 218.23828125
+    },
+    "distribution": {
+      "samples": 103,
+      "peak_rss_mib": 211.24609375
+    },
+    "spatial": {
+      "samples": 61,
+      "peak_rss_mib": 211.234375
+    },
+    "explorer": {
+      "samples": 12,
+      "peak_rss_mib": 211.234375
+    },
+    "advanced_analytics": {
+      "samples": 10,
+      "peak_rss_mib": 211.234375
+    },
+    "filtered_analysis": {
+      "samples": 11,
+      "peak_rss_mib": 211.234375
+    },
+    "reset_filters": {
+      "samples": 11,
+      "peak_rss_mib": 211.20703125
+    }
+  },
+  "limitations": [
+    "Browser memory excluded.",
+    "Shared process memory may be counted twice.",
+    "Short-lived memory peaks may be missed.",
+    "No concurrency or cloud resource-cap test.",
+    "Manual confirmations are not automated UI tests."
+  ]
+}

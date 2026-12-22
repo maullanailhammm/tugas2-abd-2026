@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,14 +15,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
+      - name: Install runtime and development dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff
-          pip install -r requirements.txt
-      - name: Validate Python modules compilation
-        run: python -m compileall src app.py
-      - name: Lint Python code with ruff
-        run: ruff check src app.py --select=E9,F63,F7,F82 --show-source
+          python -m pip install -r requirements-dev.txt
+      - name: Compile Python modules
+        run: python -m compileall -q src scripts tests app.py
+      - name: Lint Python code with Ruff
+        run: ruff check src scripts tests app.py --select=E9,F63,F7,F82
+      - name: Run dataset-independent regression tests
+        run: >-
+          python -m pytest -q
+          tests/test_advanced_analytics.py
+          tests/test_dashboard_story.py
+          tests/test_dashboard_views.py
+          tests/test_runtime_config.py
+      - name: Report dataset-dependent test scope
+        if: ${{ vars.HF_DATASET_REPO_ID == '' || vars.HF_DATASET_REVISION == '' }}
+        run: echo "::notice title=Dataset-dependent tests::Full data-backed tests require HF_DATASET_REPO_ID and an immutable HF_DATASET_REVISION; they are run by the separate dataset-regression job when both are configured."
       - name: Check architecture documentation exists
         run: test -f docs/architecture.md
+
+  dataset-regression:
+    if: ${{ vars.HF_DATASET_REPO_ID != '' && vars.HF_DATASET_REVISION != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project and dataset-download dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip install huggingface_hub==2.8.0
+      - name: Validate immutable dataset revision
+        env:
+          HF_DATASET_REVISION: ${{ vars.HF_DATASET_REVISION }}
+        run: |
+          if [[ ! "$HF_DATASET_REVISION" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::HF_DATASET_REVISION must be a 40-character lowercase commit SHA."
+            exit 1
+          fi
+      - name: Download processed dataset
+        env:
+          HF_DATASET_REPO_ID: ${{ vars.HF_DATASET_REPO_ID }}
+          HF_DATASET_REVISION: ${{ vars.HF_DATASET_REVISION }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: >-
+          hf download "$HF_DATASET_REPO_ID"
+          --revision "$HF_DATASET_REVISION"
+          --repo-type dataset
+          --local-dir data/processed
+      - name: Run full dataset-backed regression suite
+        run: python -m pytest tests -q
