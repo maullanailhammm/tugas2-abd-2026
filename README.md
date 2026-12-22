@@ -1,18 +1,8 @@
----
-title: Dashboard Analitik Big Data
-emoji: 📊
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 8501
-pinned: false
----
-
-> **Catatan:** Blok YAML di atas adalah konfigurasi HuggingFace Spaces (Docker, port 8501). Biarkan tetap berada di baris paling atas README; ubah `title` sesuai nama produk data tim.
-
 # Tugas 2: Data Product — Dashboard Analitik Interaktif
 
 Template repositori tim untuk **Tugas 2** mata kuliah **Analisis Big Data** (S1 Teknik Informatika / Sistem Informasi).
+
+Target deployment aplikasi adalah Streamlit Community Cloud; dashboard belum dipublikasikan.
 
 ---
 
@@ -22,7 +12,7 @@ Template repositori tim untuk **Tugas 2** mata kuliah **Analisis Big Data** (S1 
 |-----------|------------|
 | **Tipe Tugas** | Kelompok (2–3 Mahasiswa) |
 | **Diumumkan** | Pertemuan 8 (Phase 1); repositori dibagikan Pertemuan 9 |
-| **Platform Pengumpulan** | GitHub (fork dari [`UMM-GURU/tugas2-abd-2026`](https://github.com/UMM-GURU/tugas2-abd-2026)) & HuggingFace Spaces |
+| **Platform Pengumpulan** | GitHub (fork dari [`UMM-GURU/tugas2-abd-2026`](https://github.com/UMM-GURU/tugas2-abd-2026)); target aplikasi Streamlit Community Cloud |
 | **Bobot Penilaian** | 35% dari Nilai Akhir Mata Kuliah |
 | **Deadline Final** | Minggu 14 |
 
@@ -34,7 +24,7 @@ Template repositori tim untuk **Tugas 2** mata kuliah **Analisis Big Data** (S1 
 |------|:---------:|:---------------:|-------------------|
 | **Phase 1: Pitch dan Architecture** | Pertemuan 8 | Pertemuan 10 | Pembentukan tim, fork repositori dan pengisian `identitas.md`, pengajuan proposal topik dan skema arsitektur data di `docs/architecture.md`. |
 | **Phase 2: Data Pipeline dan Query Engine** | Pertemuan 10 | Pertemuan 11 | Integrasi DuckDB/Polars backend, skrip ekstraksi data dan caching efisien siap dihubungkan ke Streamlit. |
-| **Phase 3: Streamlit UI dan Staging Space** | Pertemuan 11 | Pertemuan 12 | Prototype dashboard live di HuggingFace Spaces (staging), pengujian interaktivitas widget dan chart Plotly. |
+| **Phase 3: Streamlit UI dan persiapan deployment** | Pertemuan 11 | Pertemuan 12 | Dashboard Streamlit, pengujian interaktivitas widget dan chart Plotly, serta persiapan deployment. |
 | **Final Release dan Presentasi** | Pertemuan 12 | Minggu 14 | Final deployment production, video demo 3–5 menit, penyelesaian laporan `README.md`. Presentasi tim bergiliran mulai Minggu 12/13, selesai paling lambat Minggu 14. |
 
 ---
@@ -78,22 +68,20 @@ Kontribusi setiap anggota dinilai dari riwayat commit, jadi pastikan akun GitHub
 
 ---
 
-## Anggota Kelompok dan Peran
+## 6. Pembagian Tugas & Tanggung Jawab Anggota Tim
 
-Identitas lengkap (nama, NIM, akun GitHub) dicantumkan di [`identitas.md`](identitas.md). Tabel berikut menjelaskan pembagian peran:
-
-| No | Nama | Peran / Kontribusi Utama |
-|:--:|------|--------------------------|
-| 1 | [Nama Mahasiswa 1] | Lead Architect / Data Pipeline |
-| 2 | [Nama Mahasiswa 2] | Backend Query / DuckDB Engine |
-| 3 | [Nama Mahasiswa 3] | Frontend Streamlit / Visualisasi |
+| No | Nama | Peran | Wilayah Kerja Utama |
+|:--:|------|-------|---------------------|
+| 1 | Khoirunnisa Hikmah | **Data Backend** | `src/`, `tests/`, `scripts/`, `notebooks/`, `data/README.md`, dan publikasi dataset olahan di Hugging Face Datasets. |
+| 2 | Maullana Mariandi | **Aplikasi Frontend + Repo & Deploy Maintainer** | `app.py`, `.streamlit/config.toml`, `.github/`, `Dockerfile`, `requirements.txt`, `README.md`, pengaturan repository, dan deployment Streamlit Community Cloud. |
 
 ---
 
 ## Tautan Produk Data
 
-- **Live Dashboard (HuggingFace Spaces):** `https://huggingface.co/spaces/[username_hf]/[nama_app]`
-- **Video Demo (3–5 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
+- **Live Dashboard (Streamlit Community Cloud):** Belum dideploy.
+- **Hugging Face Dataset:** Belum dipublikasikan.
+- **Video Demo (3–5 Menit):** Belum tersedia.
 
 ---
 
