@@ -29,6 +29,7 @@ jobs:
           tests/test_advanced_analytics.py
           tests/test_dashboard_story.py
           tests/test_dashboard_views.py
+          tests/test_data_source.py
           tests/test_runtime_config.py
       - name: Report dataset-dependent test scope
         if: ${{ vars.HF_DATASET_REPO_ID == '' || vars.HF_DATASET_REVISION == '' }}

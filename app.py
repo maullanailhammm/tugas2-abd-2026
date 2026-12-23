@@ -1509,8 +1509,19 @@ def main():
     # Data Source Configuration
     # --------------------------------------------------------
 
-    from src.data_source import DataSourceError, resolve_data_source
+    from streamlit.errors import StreamlitSecretNotFoundError
+    from src.data_source import (
+        DataSourceError,
+        apply_streamlit_secret_settings,
+        resolve_data_source,
+    )
+
     try:
+        try:
+            secrets = st.secrets
+        except StreamlitSecretNotFoundError:
+            secrets = {}
+        apply_streamlit_secret_settings(secrets)
         data_source = resolve_data_source()
     except DataSourceError as exc:
         st.error("Data source configuration failed.")

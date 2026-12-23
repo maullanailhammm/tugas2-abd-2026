@@ -42,6 +42,23 @@ class DataSourceError(ValueError):
     """Raised when a configured dataset source is invalid or unavailable."""
 
 
+def apply_streamlit_secret_settings(secrets, environ=None):
+    """Expose supported Streamlit secrets to import-time runtime settings."""
+    settings = os.environ if environ is None else environ
+    for name in (
+        DATA_SOURCE_ENV,
+        HF_DATASET_ENV,
+        HF_REVISION_ENV,
+        "ABD_RUNTIME_PROFILE",
+    ):
+        if name in settings or name not in secrets:
+            continue
+        value = secrets[name]
+        if not isinstance(value, str):
+            raise DataSourceError(f"{name} must be a string.")
+        settings[name] = value
+
+
 @dataclass(frozen=True)
 class DataSource:
     mode: str

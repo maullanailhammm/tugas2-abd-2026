@@ -9,11 +9,52 @@ from src.data_source import (
     DEFAULT_HF_REVISION,
     DataSource,
     DataSourceError,
+    apply_streamlit_secret_settings,
     resolve_data_source,
 )
 
 
 class TestDataSource(unittest.TestCase):
+    def test_streamlit_secrets_configure_remote_source(self):
+        settings = {}
+        apply_streamlit_secret_settings(
+            {
+                "ABD_DATA_SOURCE": "remote",
+                "ABD_HF_DATASET": DEFAULT_HF_DATASET,
+                "ABD_HF_REVISION": DEFAULT_HF_REVISION,
+                "ABD_RUNTIME_PROFILE": "constrained",
+                "HF_TOKEN": "not-copied",
+            },
+            environ=settings,
+        )
+
+        self.assertEqual(
+            settings,
+            {
+                "ABD_DATA_SOURCE": "remote",
+                "ABD_HF_DATASET": DEFAULT_HF_DATASET,
+                "ABD_HF_REVISION": DEFAULT_HF_REVISION,
+                "ABD_RUNTIME_PROFILE": "constrained",
+            },
+        )
+        self.assertTrue(resolve_data_source(environ=settings).is_remote)
+
+    def test_environment_settings_override_streamlit_secrets(self):
+        settings = {"ABD_DATA_SOURCE": "local"}
+        apply_streamlit_secret_settings(
+            {"ABD_DATA_SOURCE": "remote"},
+            environ=settings,
+        )
+
+        self.assertEqual(settings["ABD_DATA_SOURCE"], "local")
+
+    def test_streamlit_secret_settings_must_be_strings(self):
+        with self.assertRaises(DataSourceError):
+            apply_streamlit_secret_settings(
+                {"ABD_DATA_SOURCE": True},
+                environ={},
+            )
+
     def test_default_source_is_local(self):
         source = resolve_data_source(environ={})
 
