@@ -104,9 +104,11 @@ flowchart TD
         direction LR
         A["USGS Earthquake Catalog<br/>2.864.890 Records · 527 MB"]
         B["Polars<br/>Data Preprocessing"]
-        C[("Parquet Storage")]
+        C[("Processed Parquet")]
         A --> B --> C
     end
+
+    P[("Hugging Face Datasets<br/>Pinned Parquet revision")]
 
     subgraph ENGINE["02 · ANALYTICS ENGINE"]
         direction LR
@@ -130,11 +132,14 @@ flowchart TD
 
     subgraph DEPLOY["04 · DEPLOYMENT ENVIRONMENT"]
         direction LR
-        I["Docker Container"] --> J["Hugging Face Spaces"]
+        I["Streamlit Community Cloud"]
+        J["Docker (local reproduction)"]
     end
 
-    APP -.->|Deployment| DEPLOY
-    J --> K(["End User"])
+    APP -.->|Deployment| I
+    APP -.->|Local reproduction| J
+    P --> D
+    I --> K(["End User"])
 
     classDef source fill:#172e46,stroke:#60a5fa,color:#ffffff,stroke-width:1.5px
     classDef engine fill:#3b2c19,stroke:#f59e0b,color:#ffffff,stroke-width:1.5px
@@ -161,7 +166,7 @@ flowchart TD
 | Data Source & Storage  | USGS, Polars, CSV, Parquet  | Pengambilan, preprocessing, dan penyimpanan dataset        |
 | Analytics Engine       | DuckDB, Polars              | Filtering, agregasi, transformasi, dan feature engineering |
 | Application Layer      | Streamlit, Plotly           | Caching, KPI, filter interaktif, dan visualisasi data      |
-| Deployment Environment | Docker, Hugging Face Spaces | Pengemasan dan publikasi aplikasi dashboard                |
+| Deployment Environment | Streamlit Community Cloud, Docker lokal | Hosting publik dan reproduksi lokal |
 
 Dataset mentah dalam format CSV akan melalui tahap
 preprocessing menggunakan Polars sebelum disimpan dalam
@@ -173,33 +178,12 @@ ditransformasikan menggunakan Polars dan disimpan melalui
 mekanisme caching Streamlit untuk mengurangi pemrosesan
 berulang.
 
-Hasil pengolahan disajikan dalam bentuk KPI, grafik, peta,
-dan tabel interaktif menggunakan Streamlit dan Plotly.
-
-Seluruh aplikasi dikemas menggunakan Docker dan
-direncanakan untuk deployment melalui Hugging Face Spaces
-agar dapat diakses oleh pengguna melalui web browser.
-
-### Penjelasan Aliran Informasi
-
-| Layer                 | Komponen                    | Fungsi                                                     |
-| --------------------- | --------------------------- | ---------------------------------------------------------- |
-| Data Source & Storage | USGS, CSV, Parquet          | Pengambilan dan penyimpanan dataset gempa bumi global      |
-| Analytics Engine      | DuckDB, Polars              | Filtering, agregasi, transformasi, dan feature engineering |
-| Application Layer     | Streamlit, Plotly           | Caching, filter interaktif, dan visualisasi data           |
-| Deployment            | Docker, Hugging Face Spaces | Pengemasan dan publikasi aplikasi dashboard                |
-
-Dataset mentah dalam format CSV akan melalui tahap
-preprocessing menggunakan Polars sebelum disimpan dalam
-format Parquet. DuckDB digunakan untuk menjalankan query
-analitik berdasarkan parameter filter pengguna.
-
-Hasil query ditransformasikan menggunakan Polars dan
-disimpan sementara melalui mekanisme caching Streamlit
-untuk mengurangi pemrosesan berulang. Hasil pengolahan
-kemudian disajikan melalui visualisasi Plotly pada dashboard
-interaktif yang dikemas menggunakan Docker dan direncanakan
-untuk deployment melalui Hugging Face Spaces.
+Hasil pengolahan disajikan sebagai KPI, grafik, peta, dan tabel
+interaktif menggunakan Streamlit dan Plotly. Artefak Parquet
+dipublikasikan di Hugging Face Datasets dan dibaca oleh DuckDB
+melalui `hf://` pada revisi commit yang tetap. Aplikasi publik
+berjalan di Streamlit Community Cloud; Docker dipertahankan untuk
+reproduksi lokal dan bukan sebagai target deployment cloud.
 
 ---
 
@@ -255,9 +239,7 @@ Dengan caching tersebut, query yang menggunakan kombinasi parameter filter yang 
 
 - **Strategi pengelolaan memori pada deployment**
 
-Dashboard direncanakan untuk deployment melalui Hugging Face Spaces. Oleh karena itu, aplikasi dirancang agar tidak mengandalkan pemuatan dataset mentah ke RAM secara penuh. Batas memori deployment perlu disesuaikan dengan resource Space yang tersedia, dan penggunaan RAM akan dioptimalkan melalui query selektif, caching, serta penyimpanan berbasis file Parquet.
-
-Dashboard dirancang dengan mempertimbangkan batas memori 16 GB RAM sebagaimana tercantum dalam template tugas. Penggunaan memori dioptimalkan melalui query selektif, Parquet Storage, Polars Lazy API, dan Streamlit caching.
+Dashboard ditujukan untuk Streamlit Community Cloud, yang menyediakan sekitar 1 GB memori pada paket gratis menurut ketentuan tugas. Karena itu aplikasi membaca agregat dan sampel terbatas, bukan memuat dataset mentah penuh ke memori. Profil runtime `constrained` membatasi DuckDB ke 512 MB dan satu thread. Pengukuran lokal tercatat pada puncak RSS 218,24 MiB; angka lokal ini tidak menggantikan pengujian di cloud.
 
 | Strategi                      | Tujuan                                                  |
 | ----------------------------- | ------------------------------------------------------- |
@@ -416,14 +398,14 @@ atau sampel terbatas, sehingga jutaan records tidak dimuat
 secara langsung ke browser pengguna.
 
 Pendekatan tersebut bertujuan menghasilkan dashboard yang
-responsif, efisien, informatif, dan mampu menangani dataset
-gempa bumi berskala besar pada Hugging Face Spaces.
+responsif dan mampu menangani dataset berskala besar pada
+Streamlit Community Cloud dengan batas memori yang tersedia.
 
 ---
 
 ## 6. Pembagian Tugas & Tanggung Jawab Anggota Tim
 
-| Anggota Tim     | Tanggung Jawab Utama di Phase 1 - 4                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------ |
-| Khoirunnisa A.H | Desain arsitektur, data pipeline, Penyusunan kueri analitik DuckDB, dan integrasi Dockerfilegit       |
-| Maullana Ilham  | Optimasi partisi Parquet, Desain antarmuka Streamlit, visualisasi Plotly, dan deployment ke HF Spaces |
+| Anggota Tim | Peran | Tanggung Jawab Utama di Phase 1–4 |
+|---|---|---|
+| Khoirunnisa Hikmah | Data Backend | Pipeline data, validasi, DuckDB/Polars, analitik, test, dan publikasi dataset |
+| Maullana Mariandi | Aplikasi Frontend + Repo & Deploy Maintainer | Dashboard Streamlit, visualisasi, CI/CD, Docker lokal, dokumentasi, dan deployment |
